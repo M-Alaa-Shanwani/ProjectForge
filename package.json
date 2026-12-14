@@ -1,0 +1,41 @@
+{
+  "name": "projectforge",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Open-source white-label project cloner, smart renamer, and logo-based auto-rebrander.",
+  "author": "Mohamed Alaa El-Din",
+  "license": "MIT",
+  "homepage": "https://github.com/m-alaa-shanwani/ProjectForge#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/m-alaa-shanwani/ProjectForge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/m-alaa-shanwani/ProjectForge/issues"
+  },
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/cli",
+    "packages/desktop"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -b packages/core packages/cli",
+    "test": "vitest run",
+    "typecheck": "tsc -b packages/core packages/cli --noEmit false",
+    "forge": "node packages/cli/dist/index.js",
+    "desktop": "npm run dev --workspace=@forge/desktop",
+    "desktop:build": "npm run build --workspace=@forge/desktop",
+    "desktop:setup": "npm run dist:setup --workspace=@forge/desktop",
+    "desktop:dist": "npm run dist --workspace=@forge/desktop"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "electron": "^33.2.1",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

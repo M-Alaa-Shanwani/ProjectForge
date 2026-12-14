@@ -1,0 +1,13 @@
+{
+  "name": "@forge/cli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "forge": "dist/index.js"
+  },
+  "dependencies": {
+    "@forge/core": "1.0.0",
+    "commander": "^12.1.0"
+  }
+}

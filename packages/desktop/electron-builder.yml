@@ -1,0 +1,87 @@
+appId: com.projectforge.app
+productName: ProjectForge
+copyright: Copyright © Mohamed Alaa El-Din
+electronVersion: 33.2.1
+# Folder names on the machine come from here, not from the workspace name "@forge/desktop".
+extraMetadata:
+  name: ProjectForge
+  productName: ProjectForge
+directories:
+  output: release
+  buildResources: resources
+files:
+  - out/**/*
+  - package.json
+  - '!**/*.map'
+  - '!src/**'
+  - '!test/**'
+  # Native image stack + sharp's JS deps (hoisted at monorepo root).
+  - from: ../../node_modules/sharp
+    to: node_modules/sharp
+    filter:
+      - '**/*'
+  - from: ../../node_modules/@img
+    to: node_modules/@img
+    filter:
+      - '**/*'
+  - from: ../../node_modules/@resvg
+    to: node_modules/@resvg
+    filter:
+      - '**/*'
+  - from: ../../node_modules/detect-libc
+    to: node_modules/detect-libc
+    filter:
+      - '**/*'
+  - from: ../../node_modules/semver
+    to: node_modules/semver
+    filter:
+      - '**/*'
+asar: true
+asarUnpack:
+  - out/main/**/*
+  - '**/*.{node,dll}'
+  - '**/sharp/**'
+  - '**/@img/**'
+  - '**/@resvg/**'
+  - '**/detect-libc/**'
+  - '**/semver/**'
+electronLanguages:
+  - ar
+  - en-US
+afterPack: ./scripts/after-pack.cjs
+npmRebuild: false
+win:
+  icon: resources/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+    - target: dir
+      arch:
+        - x64
+  artifactName: ProjectForge-${version}-${arch}.${ext}
+  executableName: ProjectForge
+  signAndEditExecutable: false
+# A wizard for one user: no administrator rights, choice of folder, shortcuts, its own uninstaller.
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: ProjectForge
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+  installerLanguages:
+    - ar_SA
+    - en_US
+  displayLanguageSelector: true
+  differentialPackage: false
+  artifactName: ProjectForge-Setup-${version}.exe
+portable:
+  artifactName: ProjectForge.exe
+forceCodeSigning: false
