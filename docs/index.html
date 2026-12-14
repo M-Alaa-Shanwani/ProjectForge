@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ProjectForge — Clone, Smart-Rename &amp; Auto-Rebrand Any Codebase</title>
+  <meta
+    name="description"
+    content="Open-source desktop wizard and CLI to clone, smart-rename, sanitize secrets, and auto-rebrand any codebase from a logo. Supports .NET, React, Angular, Laravel, Python, Go &amp; Rust."
+  />
+  <meta name="keywords" content="white-label, project cloner, code renamer, rebranding, design tokens, OKLCH, scaffolding, boilerplate generator, developer tools" />
+  <meta name="author" content="Mohamed Alaa El-Din" />
+  <link rel="canonical" href="https://m-alaa-shanwani.github.io/ProjectForge/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ProjectForge" />
+  <meta property="og:url" content="https://m-alaa-shanwani.github.io/ProjectForge/" />
+  <meta property="og:title" content="ProjectForge — Clone, Smart-Rename &amp; Auto-Rebrand Any Codebase" />
+  <meta
+    property="og:description"
+    content="Turn any finished codebase into a clean new project or white-label release: smart casing, whole-word safety, secret sanitization, and logo-based OKLCH brand kits."
+  />
+  <meta property="og:image" content="https://m-alaa-shanwani.github.io/ProjectForge/og-image.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ProjectForge — Clone, Smart-Rename &amp; Auto-Rebrand Any Codebase" />
+  <meta
+    name="twitter:description"
+    content="Open-source desktop wizard and CLI to clone, smart-rename, sanitize secrets, and auto-rebrand any codebase from a logo."
+  />
+  <meta name="twitter:image" content="https://m-alaa-shanwani.github.io/ProjectForge/og-image.png" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "ProjectForge",
+      "description": "Open-source desktop and CLI tool to clone, smart-rename, sanitize secrets, and auto-rebrand any codebase from a logo.",
+      "url": "https://m-alaa-shanwani.github.io/ProjectForge/",
+      "downloadUrl": "https://github.com/M-Alaa-Shanwani/ProjectForge/releases/latest",
+      "softwareVersion": "1.0.0",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows, macOS, Linux",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Person",
+        "name": "Mohamed Alaa El-Din",
+        "url": "https://github.com/M-Alaa-Shanwani"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --petrol: #0c343c;
+      --petrol-dark: #072329;
+      --coral: #ff7a59;
+      --coral-hover: #f26440;
+      --mint: #9fc3c7;
+      --bg: #f6f9f9;
+      --surface: #ffffff;
+      --text: #132529;
+      --muted: #4b6368;
+      --border: #d8e3e5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .container {
+      width: min(1080px, 92vw);
+      margin: 0 auto;
+    }
+    header.hero {
+      background: linear-gradient(155deg, var(--petrol-dark) 0%, var(--petrol) 100%);
+      color: #ffffff;
+      padding: 28px 0 64px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      background: var(--coral);
+      box-shadow: 0 0 0 3px rgba(255, 122, 89, 0.28);
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #d6e7e9;
+    }
+    .nav-links a:hover { color: #ffffff; }
+    .hero-grid {
+      display: grid;
+      gap: 28px;
+      text-align: center;
+      justify-items: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(159, 195, 199, 0.14);
+      border: 1px solid rgba(159, 195, 199, 0.3);
+      color: var(--mint);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.15;
+      max-width: 820px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0;
+      max-width: 720px;
+      font-size: 1.12rem;
+      color: #d4e4e6;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 6px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--coral);
+      color: #092227;
+    }
+    .btn-primary:hover { background: var(--coral-hover); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .demo-frame {
+      margin-top: 20px;
+      width: min(920px, 100%);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      background: #0d2b31;
+    }
+    .demo-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    main section {
+      padding: 56px 0;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.85rem;
+      letter-spacing: -0.015em;
+    }
+    .section-lead {
+      margin: 0 0 28px;
+      color: var(--muted);
+      max-width: 680px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      color: var(--petrol);
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .cli-box {
+      background: var(--petrol-dark);
+      color: #e6f1f2;
+      padding: 22px;
+      border-radius: 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+    .faq-item h3 {
+      margin: 0 0 6px;
+      font-size: 1.04rem;
+    }
+    .faq-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <nav aria-label="Primary navigation">
+        <a class="brand" href="https://m-alaa-shanwani.github.io/ProjectForge/">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>ProjectForge</span>
+        </a>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#cli">CLI</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://github.com/M-Alaa-Shanwani/ProjectForge/discussions">Discussions</a>
+          <a href="https://github.com/M-Alaa-Shanwani/ProjectForge">GitHub</a>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <span class="badge">Open-Source v1.0.0 · Windows Desktop + Cross-Platform CLI</span>
+        <h1>Clone, smart-rename, and auto-rebrand any codebase in seconds.</h1>
+        <p class="lead">
+          Turn any finished project into a clean new starter or white-label release—preserving encodings,
+          regenerating secrets, extracting OKLCH brand tokens from your logo, and verifying zero leftovers.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/M-Alaa-Shanwani/ProjectForge/releases/latest">
+            Download v1.0.0
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/M-Alaa-Shanwani/ProjectForge">
+            Star &amp; View Source on GitHub
+          </a>
+        </div>
+        <div class="demo-frame">
+          <img
+            src="https://raw.githubusercontent.com/M-Alaa-Shanwani/ProjectForge/main/assets/demo.gif"
+            alt="ProjectForge desktop wizard cloning CarShop to BikeStore with logo-based color extraction and zero leftovers"
+            width="960"
+            height="612"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="features">
+      <h2>Everything needed for clean white-label cloning</h2>
+      <p class="section-lead">
+        Built to replace brittle find-and-replace scripts and boilerplate maintenance across .NET, React, Angular,
+        Laravel, Python, Go, Rust, and generic folders.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <h3>Smart Casing &amp; Whole-Word Safety</h3>
+          <p>
+            Single-pass replacement across PascalCase, camelCase, kebab-case, snake_case, UPPER_CASE, dot, Title,
+            and optional Arabic pairs. Surfaces look-alike spellings and partial matches like <code>Car</code> vs <code>Cart</code>.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Logo-Based OKLCH Rebranding</h3>
+          <p>
+            Extracts dominant brand colors from SVG or PNG/JPG logos, builds 50–950 OKLCH ramps, checks WCAG/CVD contrast,
+            replaces logo &amp; favicon slots, and outputs CSS, SCSS, and Tailwind v4 tokens.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Secrets &amp; Connection Hygiene</h3>
+          <p>
+            Regenerates internal signing keys and dev <code>.pfx</code> certificates, clears old client API credentials,
+            rewrites remote database strings to <code>localhost</code>, and shifts colliding dev ports.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Dry-Run &amp; Offline HTML Reports</h3>
+          <p>
+            Preview every file rename, config change, logo swap, and leftover check before writing a single byte.
+            Every run writes self-contained <code>report.html</code>, <code>report.md</code>, and <code>report.json</code>.
+          </p>
+        </article>
+        <article class="card">
+          <h3>100% Stack-Agnostic</h3>
+          <p>
+            Auto-detects project manifests and skips steps that don't apply. Automatically excludes
+            <code>.git</code>, <code>node_modules</code>, <code>bin</code>, <code>obj</code>, <code>dist</code>, <code>build</code>, <code>vendor</code>, and <code>.venv</code>.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Desktop Wizard + CLI</h3>
+          <p>
+            Use the guided Electron wizard (English &amp; Arabic RTL, light/dark themes) on Windows or run the headless
+            Node.js 22+ CLI on Windows, macOS, and Linux.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="cli">
+      <h2>Quick Start via CLI</h2>
+      <p class="section-lead">Run ProjectForge directly from source on Windows, macOS, or Linux with Node.js 22+.</p>
+      <pre class="cli-box"><code>git clone https://github.com/M-Alaa-Shanwani/ProjectForge.git
+cd ProjectForge &amp;&amp; npm install &amp;&amp; npm run build
+
+# Dry-run preview first
+npm run forge -- clone ./CarShop ./BikeStore --new-name BikeStore --whole-word --logo ./bike.svg --dry-run
+
+# Clone, rebrand, sanitize config, and initialize fresh git history
+npm run forge -- clone ./CarShop ./BikeStore --new-name BikeStore --whole-word --logo ./bike.svg</code></pre>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>How is ProjectForge different from <code>dotnet new</code>, Yeoman, or Cookiecutter?</h3>
+        <p>
+          Traditional template generators require maintaining a separate tokenized template repository. ProjectForge
+          works directly on any live, finished repository without modifying it—handling multi-case renaming, secret
+          rotation, database safety, and logo/color rebranding automatically.
+        </p>
+      </div>
+      <div class="faq-item">
+        <h3>How does it avoid breaking words like <code>Car</code> vs <code>Cart</code>?</h3>
+        <p>
+          Enable <strong>Match whole words only</strong> (<code>--whole-word</code>) for short names. ProjectForge also
+          scans for look-alike spellings and partial-word matches so you approve aliases explicitly instead of risking
+          silent substring corruption.
+        </p>
+      </div>
+      <div class="faq-item">
+        <h3>Is it safe for my original project?</h3>
+        <p>
+          Yes. The source folder is strictly read-only, binaries/fonts/executables are never text-edited, and dry-run
+          mode simulates the entire run before writing anything to the target directory.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>MIT License · Built by Mohamed Alaa El-Din</span>
+      <div class="footer-links">
+        <a href="https://github.com/M-Alaa-Shanwani/ProjectForge/releases/latest">Releases</a>
+        <a href="https://github.com/M-Alaa-Shanwani/ProjectForge/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/M-Alaa-Shanwani/ProjectForge/blob/main/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/M-Alaa-Shanwani/ProjectForge/blob/main/SECURITY.md">Security</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

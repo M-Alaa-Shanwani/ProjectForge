@@ -6,6 +6,8 @@
 
 ProjectForge turns any existing codebase into a clean starting point for a new project or white-label release. Pick a source folder (never modified), choose a new name and drop in a logo: ProjectForge handles case-aware renaming, secret & config sanitization, OKLCH palette extraction, logo slot replacement, and leftover verification across **any tech stack**.
 
+> 🌐 **Website:** https://m-alaa-shanwani.github.io/ProjectForge/ · 📦 **Latest Release:** [v1.0.0](https://github.com/m-alaa-shanwani/ProjectForge/releases/latest) · 💬 **[Discussions](https://github.com/m-alaa-shanwani/ProjectForge/discussions)**
+
 ---
 
 ## Key Features
@@ -134,14 +136,35 @@ npm run typecheck
 
 ---
 
-## Suggested GitHub Topics
+## FAQ & Comparison
 
-`white-label` `project-cloner` `project-template` `rebranding` `code-renamer` `color-palette-extractor` `oklch` `electron` `typescript` `cli` `developer-tools` `boilerplate-generator`
+### ProjectForge vs. template generators (`dotnet new` / Yeoman / Cookiecutter)
+Template generators require maintaining a separate tokenized template repository (with `{{ProjectName}}` placeholders) and syncing upstream bug fixes manually. **ProjectForge works directly on any live, finished repository**—so your reference app stays normal, runnable code while every clone gets smart case-aware renaming, fresh secrets, safe local database strings, and a new brand kit automatically.
+
+### How does it avoid breaking words like `Car` vs `Cart`?
+For short or common names, enable **Match whole words only** (`--whole-word` in CLI or the toggle in the **Names** step). ProjectForge also surfaces look-alike spellings and partial-word matches (like `Car` vs `Cart`) for explicit review—nothing gets silently corrupted inside unrelated identifiers without your approval.
+
+### Does ProjectForge modify my source project?
+No. Planning (`--dry-run`) and cloning treat the source directory as strictly read-only. All outputs are written to the new target folder along with an offline verification report (`<target>/.forge/report.html`).
+
+### How are secrets, API keys, and databases handled?
+- **Internal secrets & dev `.pfx` certs** are regenerated with new random values.
+- **Third-party API credentials** in config files (`.env`, JSON settings) are cleared and flagged in a checklist.
+- **Remote database connection strings** (SQL Server, PostgreSQL, MySQL, MongoDB, Redis, AMQP) are rewritten to `localhost` without old credentials so clones never touch production data.
+- **Hardcoded keys in source code** are detected and listed masked in the report without breaking builds.
 
 ---
 
-## Contributing & Security
+## Suggested GitHub Topics
 
-- Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+`white-label` `project-cloner` `code-renamer` `rebranding` `developer-tools` `scaffolding` `boilerplate` `electron` `cli` `automation` `dotnet` `react` `angular` `tailwindcss` `open-source` `rename-tool` `design-tokens` `branding` `typescript` `cross-stack`
+
+---
+
+## Contributing, Changelog & Security
+
+- Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md).
+- Release history lives in [CHANGELOG.md](CHANGELOG.md).
 - Found a security issue? Please check [SECURITY.md](SECURITY.md) before opening a public issue.
+- Questions or ideas? Join [GitHub Discussions](https://github.com/m-alaa-shanwani/ProjectForge/discussions).
 - Licensed under the [MIT License](LICENSE).
